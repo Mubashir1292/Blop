@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <meta-data android:name="com.facebook.react.modules.i18nmanager.I18nUtil" android:value="true"/>
+    <meta-data android:name="com.facebook.react.modules.intent.IntentModule" android:value="true"/>
 
     <application
       android:name=".MainApplication"
