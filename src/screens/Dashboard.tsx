@@ -1,10 +1,11 @@
 import { Animated, Image, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
-import React from 'react'
+import React, { useLayoutEffect } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-import Overview from './Overview';
-import Expenses from './Expenses';
 import TestingTopMenu from './TestingTopMenu';
-
+import { useNavigation } from '@react-navigation/native';
+import Payment from '../assets/icons/Payment.tsx';
+import Person from '../assets/icons/Person.tsx';
+import Expense from '../assets/icons/Expense.tsx';
 const Tab = createMaterialTopTabNavigator();
 const Dashboard = () => {
   const [fabOpen, setFabOpen] = React.useState(false);
@@ -15,6 +16,7 @@ const Dashboard = () => {
       payment: 45
     }
   ]);
+  const navigation = useNavigation();
 
   const handleToggleFab = () => {
     setFabOpen((curr) => !curr);
@@ -39,6 +41,9 @@ const Dashboard = () => {
       }).start();
     }
   };
+  useLayoutEffect(() => {
+    navigation.setOptions({ headerShown: !fabOpen });
+  }, [fabOpen]);
 
 
   return (
@@ -48,14 +53,14 @@ const Dashboard = () => {
       {fabOpen ?
         <TouchableWithoutFeedback onPress={handleOverlayPress}>
           <View style={styles.overlay} pointerEvents='auto'>
-            <Animated.View style={[styles.menuContainer, { opacity: fabOpen ? 1 : 0 }, { transform: [{ translateY }] }]}>
+            <Animated.View style={[styles.menuContainer, { opacity: slideFab }, { transform: [{ translateY }] }]}>
               <TouchableOpacity style={styles.menuItem}>
                 <View>
                   <Text style={styles.menuText}>New expense</Text>
                   <Text style={styles.menuDesc}>A purchase made for the group</Text>
                 </View>
                 <View style={styles.bi}>
-                  <Text>sign</Text>
+                  <Expense/>
                 </View>
               </TouchableOpacity>
 
@@ -65,7 +70,7 @@ const Dashboard = () => {
                   <Text style={styles.menuDesc}>A payment within the group</Text>
                 </View>
                 <View style={styles.bi}>
-                  <Text>sign</Text>
+                  <Payment />
                 </View>
               </TouchableOpacity>
 
@@ -75,7 +80,7 @@ const Dashboard = () => {
                   <Text style={styles.menuDesc}>Somebody to split costs with</Text>
                 </View>
                 <View style={styles.bi}>
-                  <Text>asd</Text>
+                  <Person />
                 </View>
               </TouchableOpacity>
             </Animated.View>
@@ -185,9 +190,18 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    zIndex: 5,
+    backgroundColor: "#fff",
+    zIndex: 9,
   },
 
+  menuContainer: {
+    position: "absolute",
+    bottom: 80,
+    right: 10,
+    width: 270,
+    borderRadius: 8,
+    zIndex: 20,   // <<< Ensures menu is above overlay
+  },
   fabButton: {
     position: "absolute",
     bottom: 20,
@@ -199,16 +213,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     elevation: 10,
-    zIndex: 10,
+    zIndex: 25,
   },
 
-  menuContainer: {
-    position: "absolute",
-    bottom: 80,        // ≈ 60px above FAB height
-    right: 10,
-    width: 270,
-    zIndex: 10,
-  },
 
   menuItem: {
     flexDirection: 'row',

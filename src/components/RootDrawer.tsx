@@ -5,6 +5,7 @@ import React from "react";
 import MyIcon from "../assets/icons/ellipsis-vertical";
 import EditTitle from "../Modals/EditTitle";
 import { useNavigation } from "@react-navigation/native";
+import CustomDrawerComponent from "./CustomDrawerComponent";
 const Drawer = createDrawerNavigator();
 
 export default function RootNavigator() {
@@ -21,6 +22,7 @@ export default function RootNavigator() {
       <MyIcon />
     </TouchableOpacity>
   );
+
   const handleOverlayPress = () => {
     if (menuVisible) {
       toggleMenu();
@@ -47,12 +49,14 @@ export default function RootNavigator() {
   return (
     <>
       <Drawer.Navigator
+        drawerContent={(props) => <CustomDrawerComponent {...props} />}
         screenOptions={{
-          drawerStyle: { backgroundColor: '#fff', width: 280 },
-          headerStyle: { backgroundColor: '#2f60aa', borderColor: '#2f60aa', height: 40 },
+          drawerStyle: { backgroundColor: 'transparent', width: '70%' },
+          headerStyle: { backgroundColor: '#2f60aa', height: 40 },
           headerTintColor: '#fff',
         }}
       >
+
         <Drawer.Screen
           name="Dashboard"
           component={Dashboard}
