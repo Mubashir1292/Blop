@@ -6,6 +6,8 @@ import MyIcon from "../assets/icons/ellipsis-vertical";
 import EditTitle from "../Modals/EditTitle";
 import { useNavigation } from "@react-navigation/native";
 import CustomDrawerComponent from "./CustomDrawerComponent";
+import { selectActiveGroup } from "../slices/GroupSlice";
+import { useSelector } from "react-redux";
 const Drawer = createDrawerNavigator();
 
 export default function RootNavigator() {
@@ -13,6 +15,7 @@ export default function RootNavigator() {
   const [menuVisible, setMenuVisible] = React.useState(false);
   const [modalVisible, setModalVisible] = React.useState(false);
   const menuAnim = React.useRef(new Animated.Value(-200)).current;
+  const activeGroup = useSelector(selectActiveGroup);
   const menuButton = () => (
     <TouchableOpacity
       style={{ marginRight: 10 }}
@@ -61,7 +64,7 @@ export default function RootNavigator() {
           name="Dashboard"
           component={Dashboard}
           options={({ navigation }) => ({
-            headerTitle: "Group Title",
+            headerTitle: activeGroup?.title,
             headerTitleAlign: "center",
 
             headerLeft: () => (

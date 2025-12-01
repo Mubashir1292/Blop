@@ -10,12 +10,6 @@ const Tab = createMaterialTopTabNavigator();
 const Dashboard = () => {
   const [fabOpen, setFabOpen] = React.useState(false);
   const slideFab = React.useRef(new Animated.Value(0)).current;
-  const [participants, setParticipants] = React.useState<any[]>([
-    {
-      name: 'Mubashir',
-      payment: 45
-    }
-  ]);
   const navigation = useNavigation();
 
   const handleToggleFab = () => {
@@ -60,7 +54,7 @@ const Dashboard = () => {
                   <Text style={styles.menuDesc}>A purchase made for the group</Text>
                 </View>
                 <View style={styles.bi}>
-                  <Expense/>
+                  <Expense />
                 </View>
               </TouchableOpacity>
 

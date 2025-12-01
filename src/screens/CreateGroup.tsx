@@ -1,18 +1,58 @@
-import { StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import 'react-native-get-random-values'; // Import this first
+import { Alert, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { useNavigation } from '@react-navigation/native';
+import { useDispatch, useSelector } from 'react-redux';
+import { selectedCurrency } from '../slices/CurrencySlice';
+import { addGroup, setActiveGroup } from '../slices/GroupSlice';
+import { v4 as uuidv4 } from 'uuid';
 
 const CreateGroup = () => {
+  const dispatch = useDispatch();
+  const navigation = useNavigation<any>();
+  const [groupTitle, setGroupTitle] = React.useState('');
   const [isEnabled, setIsEnabled] = React.useState(false);
-  const [selectedCurrency, setSelectedCurrency] = React.useState('');
+  const newId = uuidv4();
   const toggleSwitch = () => {
     setIsEnabled((prev) => !prev);
   }
-  const navigation=useNavigation<any>();
+  const currencySelected = useSelector(selectedCurrency);
+
+  const onNextPress = React.useCallback(() => {
+    const newGroup = {
+      id: newId,
+      title: groupTitle,
+      currencyCode: currencySelected,
+      shareOnline: isEnabled,
+    };
+    if (!newGroup.title) {
+      Alert.alert("Fields must not be empty", "Please write the name of group");
+      return;
+    }
+    dispatch(addGroup(newGroup));
+    dispatch(setActiveGroup(newGroup.id));
+    navigation.navigate("AddPerson", { groupId: newGroup.id });
+  }, [groupTitle, isEnabled, currencySelected, navigation, dispatch]);
+
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <TouchableOpacity onPress={onNextPress}>
+          <Text style={{ color: '#fff', marginRight: 15 }}>
+            Next
+          </Text>
+        </TouchableOpacity>
+      )
+    })
+  }, [navigation, onNextPress]);
+
+  const handleSelectCurrency = () => {
+    navigation.navigate("CountriesCurrencies");
+  };
   return (
     <View style={styles.container} >
       <View style={styles.inputView}>
-        <TextInput placeholder='Name' autoFocus placeholderTextColor="#e3e3e3" style={styles.nameInput} />
+        <TextInput value={groupTitle} onChangeText={(text) => setGroupTitle(text)} placeholder='Name' autoFocus placeholderTextColor="#e3e3e3" style={styles.nameInput} />
       </View>
       <View style={styles.smallContainer}>
         <View style={styles.shareTextView}>
@@ -21,9 +61,9 @@ const CreateGroup = () => {
         </View>
       </View>
       <View style={styles.currencyContainer}>
-        <TouchableOpacity style={styles.currencyButton} onPress={()=>navigation.navigate("CountriesCurrencies")}>
-          <Text style={styles.whiteText}>Currency</Text>
-          <Text style={styles.whiteText}>$ (USD)</Text>
+        <TouchableOpacity style={styles.currencyButton} onPress={handleSelectCurrency}>
+          <Text style={styles.whiteText}>{currencySelected.currency}</Text>
+          <Text style={styles.whiteText}>{currencySelected.code}</Text>
         </TouchableOpacity>
       </View>
     </View>

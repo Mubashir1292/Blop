@@ -1,44 +1,69 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React from 'react'
+import React, { useLayoutEffect } from 'react'
 import InviteLink from '../Modals/InviteLink';
+import { useSelector } from 'react-redux';
+import { selectActiveGroup } from '../slices/GroupSlice';
+import { selectMembersByGroupId } from '../slices/MemberSlice';
 
-const Overview = () => {
+const Overview = ({ navigation }: any) => {
     const [modalVisible, setModalVisible] = React.useState(false);
-    const [participants, setParticipants] = React.useState<any[]>([
-        {
-            name: 'Mubashir',
-            payment: 45
-        }
-    ]);
+    const activeGroup = useSelector(selectActiveGroup);
+    const groupMembers = useSelector(selectMembersByGroupId(activeGroup?.id));
+
+    // console.log("Overview - activeGroup:", activeGroup);
+    // console.log("Overview - activeGroup.id type:", typeof activeGroup?.id, activeGroup?.id);
+    // console.log("Overview - groupMembers:", groupMembers);
+
+    useLayoutEffect(() => {
+        const title = activeGroup ? String(activeGroup.title) : "Select Group";
+        navigation.setOptions({
+            headerTitle: title,
+            headerTitleAlign: 'center'
+        });
+    }, [activeGroup, navigation]);
+
     const handleToggleModal = () => {
         setModalVisible(prev => !prev);
     }
     const participantTSX = () => {
         return (
             <View style={styles.participantsView}>
-                {participants?.map((parti, index) => {
-                    return (
-                        <View key={`${parti.name.toString()}-${index}`} style={styles.participant}>
-                            <Text style={styles.participantText}>{parti.name}</Text>
-                            <Text style={styles.participantText}>{parti.payment}</Text>
-                        </View>
-                    )
-                })}
+                {groupMembers && groupMembers.length > 0 ? (
+                    groupMembers.map((member: any, index: number) => {
+                        return (
+                            <TouchableOpacity key={`${member.id}-${index}`} style={styles.participant}>
+                                <Text style={styles.participantText}>{member.name}</Text>
+                                <Text style={styles.participantText}>0</Text>
+                            </TouchableOpacity>
+                        )
+                    })
+                ) : (
+                    <Text style={styles.noMembersText}>No members in this group</Text>
+                )}
             </View>
         )
     }
     return (
         <View>
-            {participantTSX()}
-            <View style={styles.otherOptions}>
-                <TouchableOpacity style={styles.optionButton}>
-                    <Text style={styles.optionText}>Settle up</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.optionButton} onPress={handleToggleModal}>
-                    <Text style={styles.optionText}>Invite</Text>
-                </TouchableOpacity>
-            </View>
-            <InviteLink visible={modalVisible} onClose={handleToggleModal}/>
+            {activeGroup ? (
+                <>
+                    {/* <Text style={styles.groupTitle}>{activeGroup.title}</Text> */}
+                    {participantTSX()}
+                    <View style={styles.otherOptions}>
+                        <TouchableOpacity style={styles.optionButton}>
+                            <Text style={styles.optionText}>Settle up</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={styles.optionButton} onPress={handleToggleModal}>
+                            <Text style={styles.optionText}>Invite</Text>
+                        </TouchableOpacity>
+                    </View>
+                    <InviteLink visible={modalVisible} onClose={handleToggleModal} />
+                </>
+            ) : (
+                <View style={styles.noGroupContainer}>
+                    <Text style={styles.noGroupText}>Select a group from the drawer to get started</Text>
+                </View>
+            )}
         </View>
     )
 }
@@ -46,6 +71,13 @@ const Overview = () => {
 export default Overview
 
 const styles = StyleSheet.create({
+    groupTitle: {
+        color: '#000',
+        fontWeight: '700',
+        fontSize: 20,
+        padding: 15,
+        backgroundColor: '#f5f5f5'
+    },
     participantsView: {
         width: '100%',
         height: 'auto',
@@ -60,12 +92,32 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         borderBottomWidth: 1,
         borderColor: '#e3e3e3',
-        paddingBottom: 12
+        paddingVertical: 10,
+        paddingHorizontal: 10
     },
     participantText: {
         color: '#000',
         fontWeight: 700,
         fontSize: 15,
+        textTransform: 'capitalize',
+        padding: 5,
+    },
+    noMembersText: {
+        color: '#999',
+        fontSize: 14,
+        textAlign: 'center',
+        marginVertical: 20
+    },
+    noGroupContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20
+    },
+    noGroupText: {
+        color: '#666',
+        fontSize: 16,
+        textAlign: 'center'
     },
     otherOptions: {
         flexDirection: 'column',
@@ -89,5 +141,4 @@ const styles = StyleSheet.create({
         textAlign: 'center',
         fontSize: 16
     },
-
 })

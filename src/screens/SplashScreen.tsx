@@ -1,9 +1,20 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { useNavigation } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
 
 const SplashScreen = () => {
     const navigation = useNavigation<any>();
+    const groups = useSelector((state: any) => state.groups?.Groups ?? []);
+    console.log("groups at splash screen", groups);
+    React.useEffect(() => {
+        if (groups.length > 0) {
+            navigation.replace("RootDrawer")
+        } else {
+            navigation.replace("CreateGroup")
+        }
+    }, [groups]);
+
     return (
         <View style={styles.container}>
             <View style={styles.heading}>
@@ -62,10 +73,10 @@ const styles = StyleSheet.create({
         padding: 4,
         marginTop: 10,
         width: 100,
-        height:40,
-        borderRadius:17,
-        display:'flex',
-        justifyContent:'center',
+        height: 40,
+        borderRadius: 17,
+        display: 'flex',
+        justifyContent: 'center',
     },
     btnText: {
         color: '#2f60aaff',

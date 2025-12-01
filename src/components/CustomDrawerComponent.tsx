@@ -3,11 +3,24 @@ import React from 'react'
 import Pencil from '../assets/icons/Pencil'
 import Information from '../assets/icons/Information'
 import Feedback from '../assets/icons/Feedback'
+import { selectAllGroups, selectActiveGroupId, setActiveGroup } from '../slices/GroupSlice'
+import { useSelector, useDispatch } from 'react-redux'
+import { useNavigation } from '@react-navigation/native'
 
 const CustomDrawerComponent = (props: any) => {
+    const groups = useSelector(selectAllGroups);
+    const activeGroupId = useSelector(selectActiveGroupId);
+    const dispatch = useDispatch();
+    const navigation = useNavigation();
+
+    const handleGroupPress = (group: any) => {
+        dispatch(setActiveGroup(group.id));
+        navigation.navigate('RootDrawer' as never);
+        props.navigation.closeDrawer();
+    };
     return (
         <View style={{ flex: 1, backgroundColor: "#fff" }}>
-            <View style={{ backgroundColor: "#2f60aa" }}>
+            <View style={{ backgroundColor: "#2f60aa",paddingBottom:20 }}>
                 {/* Drawer Header */}
                 <View style={styles.drawerHeader}>
                     <Text style={styles.drawerTitle}>Groups</Text>
@@ -16,14 +29,18 @@ const CustomDrawerComponent = (props: any) => {
 
                 {/* Group List */}
                 <View style={styles.groupList}>
-                    {/* Example Groups */}
-                    <TouchableOpacity style={styles.groupItem}>
-                        <Text style={styles.groupText}>Trip Friends</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity style={styles.groupItem}>
-                        <Text style={styles.groupText}>Office Team</Text>
-                    </TouchableOpacity>
+                    {groups && groups.map((group: any, index: Number) => {
+                        const isActive = group.id === activeGroupId;
+                        return (
+                            <TouchableOpacity
+                                style={[styles.groupItem, { backgroundColor: isActive ? '#fff' : '#2f60aa' }]}
+                                key={group.id}
+                                onPress={() => handleGroupPress(group)}
+                            >
+                                <Text style={[styles.groupText, { color: isActive ? '#000' : '#fff' }]}>{group.title}</Text>
+                            </TouchableOpacity>
+                        )
+                    })}
                 </View>
             </View>
             {/* Add Group Button */}
@@ -43,7 +60,7 @@ const CustomDrawerComponent = (props: any) => {
                 </TouchableOpacity>
             </View>
 
-        </View>
+        </View >
     )
 }
 
@@ -76,10 +93,9 @@ const styles = StyleSheet.create({
         paddingHorizontal: 13,
         borderRadius: 8,
         marginBottom: 5,
-        backgroundColor: "#ffffff22",
     },
     groupText: {
-        color: "#fff",
+        color: "#000",
         fontSize: 16,
     },
 
@@ -92,13 +108,13 @@ const styles = StyleSheet.create({
         alignItems: "center",
         alignSelf: "flex-end",
         zIndex: 10,
-        marginTop: -24,
+        marginTop: -25,
         marginRight: 10,
-        elevation: 12,
+        elevation: 15,
         shadowColor: '#000',
-        shadowOpacity: 1,
-        shadowRadius: 12,
-        shadowOffset: { width: 0, height: 6 },
+        shadowOpacity: 2,
+        shadowRadius: 15,
+        shadowOffset: { width: 4, height: 16 },
 
         // marginVertical: 20,
     },

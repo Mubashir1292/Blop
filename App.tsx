@@ -1,5 +1,5 @@
 
-import { Alert, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
@@ -7,15 +7,10 @@ import SplashScreen from './src/screens/SplashScreen';
 import CreateGroup from './src/screens/CreateGroup';
 import CountriesCurrencies from './src/screens/CountriesCurrencies';
 import AddPerson from './src/screens/AddPerson';
-// import Ionicons from '@react-native-vector-icons/ionicons';
-// import Ionicons from 'react-native-vector-icons/Ionicons';
-
-// import Ionicons from 'react-native-vector-icons/Ionicons';
-
-// import RootNavigator from './src/components/RootDrawer';
 import JoinGroup from './src/screens/JoinGroup';
-import Dashboard from './src/screens/Dashboard';
 import RootNavigator from './src/components/RootDrawer';
+import { Provider } from 'react-redux';
+import store from './src/store';
 
 
 const App = () => {
@@ -29,88 +24,90 @@ const App = () => {
   );
 
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerTintColor: '#fff' }}>
+    <Provider store={store}>
+      <NavigationContainer>
+        <Stack.Navigator screenOptions={{ headerTintColor: '#fff' }}>
 
-        <Stack.Screen
-          name="SplashScreen"
-          component={SplashScreen}
-          options={{ headerShown: false }}
-        />
+          <Stack.Screen
+            name="SplashScreen"
+            component={SplashScreen}
+            options={{ headerShown: false }}
+          />
 
-        <Stack.Screen
-          name="JoinGroup"
-          component={JoinGroup}
-          options={{
-            headerTitle: '',
-            headerRight: () => (
-              <TouchableOpacity><Text style={{ color: '#fff' }}>Join</Text></TouchableOpacity>
-            ),
-            headerStyle: { backgroundColor: '#2f60aaff' }
-          }}
-        />
+          <Stack.Screen
+            name="JoinGroup"
+            component={JoinGroup}
+            options={{
+              headerTitle: '',
+              headerRight: () => (
+                <TouchableOpacity><Text style={{ color: '#fff' }}>Join</Text></TouchableOpacity>
+              ),
+              headerStyle: { backgroundColor: '#2f60aaff' }
+            }}
+          />
 
-        <Stack.Screen
-          name="CreateGroup"
-          component={CreateGroup}
-          options={({ navigation }) => ({
-            headerTitle: '',
-            headerRight: () => (
-              <TouchableOpacity onPress={() => {
-                navigation.navigate("AddPerson")
-              }}>
-                <Text style={{ color: '#fff' }}>Next</Text>
-              </TouchableOpacity>
-            ),
-            headerStyle: { backgroundColor: '#2f60aaff' }
-          })}
-        />
+          <Stack.Screen
+            name="CreateGroup"
+            component={CreateGroup}
+            options={({ navigation }) => ({
+              headerTitle: '',
+              // headerRight: () => (
+              //   <TouchableOpacity onPress={() => {
+              //     navigation.navigate("AddPerson")
+              //   }}>
+              //     <Text style={{ color: '#fff' }}>Next</Text>
+              //   </TouchableOpacity>
+              // ),
+              headerStyle: { backgroundColor: '#2f60aaff' }
+            })}
+          />
 
-        <Stack.Screen
-          name="AddPerson"
-          component={AddPerson}
-          options={({ navigation }) => ({
-            headerTitle: '',
-            headerRight: () => (
-              <TouchableOpacity onPress={() => navigation.navigate("RootDrawer")
-              } > <Text style={{ color: '#fff' }}>Create</Text></TouchableOpacity>
-            ),
-            headerStyle: { backgroundColor: '#2f60aaff' }
-          })}
-        />
-        <Stack.Screen
-          name="CountriesCurrencies"
-          component={CountriesCurrencies}
-          options={{
-            headerTitle: '',
-            headerRight: menuButton,
-            headerStyle: { backgroundColor: '#2f60aaff' }
-          }}
-        />
+          <Stack.Screen
+            name="AddPerson"
+            component={AddPerson}
+            options={({ navigation }) => ({
+              headerTitle: '',
+              // headerRight: () => (
+              //   <TouchableOpacity onPress={() => navigation.navigate("RootDrawer")
+              //   } > <Text style={{ color: '#fff' }}>Create</Text></TouchableOpacity>
+              // ),
+              headerStyle: { backgroundColor: '#2f60aaff' }
+            })}
+          />
+          <Stack.Screen
+            name="CountriesCurrencies"
+            component={CountriesCurrencies}
+            options={{
+              headerTitle: '',
+              headerRight: menuButton,
+              headerStyle: { backgroundColor: '#2f60aaff' }
+            }}
+          />
 
-        <Stack.Screen name="RootDrawer" component={RootNavigator}
-          options={{ headerShown: false }}
-        />
+          <Stack.Screen name="RootDrawer" component={RootNavigator}
+            options={{ headerShown: false }}
+          />
 
-      </Stack.Navigator>
+        </Stack.Navigator>
 
-      {/* ---- DROPDOWN MENU (shows when icon is clicked) ---- */}
-      {
-        menuVisible && (
-          <View style={styles.overlay} pointerEvents="box-none">
-            <View style={styles.menuBox}>
-              <TouchableOpacity style={styles.menuItem}>
-                <Text style={styles.menuText}>Show Rates</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.menuItem}>
-                <Text style={styles.menuText}>Update Rates</Text>
-              </TouchableOpacity>
+        {/* ---- DROPDOWN MENU (shows when icon is clicked) ---- */}
+        {
+          menuVisible && (
+            <View style={styles.overlay} pointerEvents="box-none">
+              <View style={styles.menuBox}>
+                <TouchableOpacity style={styles.menuItem}>
+                  <Text style={styles.menuText}>Show Rates</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.menuItem}>
+                  <Text style={styles.menuText}>Update Rates</Text>
+                </TouchableOpacity>
+              </View>
             </View>
-          </View>
-        )
-      }
+          )
+        }
 
-    </NavigationContainer >
+      </NavigationContainer >
+    </Provider>
   );
 };
 
