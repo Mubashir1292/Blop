@@ -24,6 +24,7 @@ const Overview = ({ navigation }: any) => {
 
     const handleToggleModal = () => {
         setModalVisible(prev => !prev);
+        console.log("Modal toggled");
     }
     const participantTSX = () => {
         return (
@@ -44,27 +45,29 @@ const Overview = ({ navigation }: any) => {
         )
     }
     return (
-        <ScrollView style={{ flex: 1 ,backgroundColor: '#f5f5f5',paddingVertical:10}}>
-            {activeGroup ? (
-                <>
-                    {/* <Text style={styles.groupTitle}>{activeGroup.title}</Text> */}
-                    {participantTSX()}
-                    <View style={styles.otherOptions}>
-                        <TouchableOpacity style={styles.optionButton}>
-                            <Text style={styles.optionText}>Settle up</Text>
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.optionButton} onPress={handleToggleModal}>
-                            <Text style={styles.optionText}>Invite</Text>
-                        </TouchableOpacity>
+        <>
+            <ScrollView style={{ flex: 1, backgroundColor: '#f5f5f5', paddingVertical: 10 }}>
+                {activeGroup ? (
+                    <>
+                        {/* <Text style={styles.groupTitle}>{activeGroup.title}</Text> */}
+                        {participantTSX()}
+                        <View style={styles.otherOptions}>
+                            <TouchableOpacity style={styles.optionButton}>
+                                <Text style={styles.optionText}>Settle up</Text>
+                            </TouchableOpacity>
+                            <TouchableOpacity style={styles.optionButton} onPress={handleToggleModal}>
+                                <Text style={styles.optionText}>Invite</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </>
+                ) : (
+                    <View style={styles.noGroupContainer}>
+                        <Text style={styles.noGroupText}>Select a group from the drawer to get started</Text>
                     </View>
-                    <InviteLink visible={modalVisible} onClose={handleToggleModal} />
-                </>
-            ) : (
-                <View style={styles.noGroupContainer}>
-                    <Text style={styles.noGroupText}>Select a group from the drawer to get started</Text>
-                </View>
-            )}
-        </ScrollView>
+                )}
+            </ScrollView>
+            <InviteLink visible={modalVisible} onClose={handleToggleModal} />
+        </>
     )
 }
 

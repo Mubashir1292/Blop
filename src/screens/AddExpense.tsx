@@ -20,6 +20,7 @@ const AddExpense = () => {
     const [showDatePicker, setShowDatePicker] = React.useState(false);
     // console.log("selected currency in AddExpense:", currency.code);
     const [moreClicked, setMoreClicked] = React.useState(false);
+    const [participants, setParticipants] = React.useState([]);
     React.useLayoutEffect(() => {
         navigation.setOptions({
             headerTitle: "",
@@ -50,6 +51,12 @@ const AddExpense = () => {
     const handleCloseParticipantModal = () => {
         setParticipantModal(false);
     }
+    const handleSelectedParticipants = (selectedParticipants: any) => {
+        setParticipants(selectedParticipants);
+        // console.log('selected participants in Add Expense ', selectedParticipants);
+    }
+    // displaying the names of participants 
+
     return (
         <View style={styles.container}>
             <View style={styles.miniHeader}>
@@ -78,11 +85,16 @@ const AddExpense = () => {
                 }
             </View>
             <View style={styles.bothSections}>
-                <TouchableOpacity style={styles.bySection}>
+                <TouchableOpacity style={styles.bySection} onPress={() => { setParticipantModal(true) }}>
                     <Text style={styles.sectionTitle}>By</Text>
-                    <TouchableOpacity onPress={handleOpenParticipantsModal}>
-                        <Text style={styles.sectionTitle}>{members[0]?.name}</Text>
-                    </TouchableOpacity>
+                    <Text style={styles.sectionTitle}>
+                        {participants.length === 0
+                            ? members?.[0]?.name || "Select"
+                            : participants.length === 1
+                                ? members.find(m => m.id === participants[0])?.name
+                                : `${members.find(m => m.id === participants[0])?.name} + ${participants.length - 1}`
+                        }
+                    </Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.bySection}>
                     <Text style={styles.sectionTitle}>For</Text>
@@ -119,7 +131,7 @@ const AddExpense = () => {
                     </View>
                 ) : null
             }
-            <Participants visible={participantModal} onClose={handleCloseParticipantModal} />
+            <Participants visible={participantModal} onClose={handleCloseParticipantModal} onSelect={handleSelectedParticipants} />
         </View>
     )
 }
@@ -200,7 +212,7 @@ const styles = StyleSheet.create({
     dateSection: {
         backgroundColor: '#fff',
         justifyContent: 'center',
-        height:50,
+        height: 50,
         marginVertical: 20
     },
     dateSectionButton: {

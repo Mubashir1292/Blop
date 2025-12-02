@@ -16,7 +16,8 @@ const MemberSlice = createSlice({
     initialState,
     reducers: {
         addMember: (state, action) => {
-            state.Members = [...state.Members, action.payload];
+            state.Members.push(action.payload);
+            console.log("Adding member", action.payload);
         },
         removeMember: (state, action) => {
             const members = state.Members.filter((member) => member.id !== action.payload.id);

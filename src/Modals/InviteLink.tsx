@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 
 const { height } = Dimensions.get('window');
 
-const InviteLink = ({ visible = false, onClose }: { visible: boolean, onClose: () => void }) => {
+const InviteLink = ({ visible,onClose }: { visible: boolean, onClose: () => void }) => {
 
     // Animation value
     const slideAnim = useRef(new Animated.Value(height)).current;

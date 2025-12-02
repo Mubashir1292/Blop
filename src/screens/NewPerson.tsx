@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native'
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
@@ -12,6 +12,7 @@ const NewPerson = () => {
     const [name, setName] = React.useState("");
     const dispatch = useDispatch();
     const handleSaveName = () => {
+        if (!name.trim()) return;
         dispatch(addMember({ id: nanoid(), name: name, groupId: groupId }));
         navigation.navigate("RootDrawer" as never);
     }
@@ -19,10 +20,12 @@ const NewPerson = () => {
         navigation.setOptions({
             headerTitle: "",
             headerRight: () => (
-                <Text style={{ color: '#fff', marginRight: 4 }} onPress={() => handleSaveName}>Save</Text>
+                <TouchableOpacity onPress={handleSaveName}>
+                    <Text style={{ color: '#fff', marginRight: 4 }}>Save</Text>
+                </TouchableOpacity>
             )
         })
-    }, []);
+    }, [name]);
     return (
         <View style={styles.container}>
             <View style={styles.miniContainer}>

@@ -8,11 +8,12 @@ import BouncyCheckbox from 'react-native-bouncy-checkbox';
 
 const { height } = Dimensions.get("window");
 
-const Participants = ({ visible, onClose }: any) => {
+const Participants = ({ visible, onClose, onSelect }: any) => {
     const slideAnim = React.useRef(new Animated.Value(height)).current;
     const activeGroupId = useSelector(selectActiveGroupId);
     const members = useSelector(selectMembersByGroupId(activeGroupId));
     const [isMultipleClicked, setIsMultipleClicked] = React.useState(false);
+    const [selectedParticipants, setSelectedPariticipants] = React.useState<any>([]);
     React.useEffect(() => {
         Animated.timing(slideAnim, {
             toValue: visible ? 0 : height,
@@ -38,13 +39,16 @@ const Participants = ({ visible, onClose }: any) => {
         );
     };
     const handleDone = () => {
-        console.log("✔ Selected Participants", selectedList);
-        // You can send this to Redux or parent screen
-        onClose();
+        const uniqueIds = [...new Set(selectedList)];
+        onSelect(uniqueIds);  // 👉 Send selected member IDs back
         setIsMultipleClicked(false);
+        onClose();
     };
-
-
+    const handleSelectParticipant = (participant: any) => {
+        onSelect([participant.id]); // send ID only
+        setSelectedPariticipants([participant.id]);
+        onClose();
+    };
     return (
         <ExpenseDesignModal visible={visible} onClose={onClose}>
             <View style={styles.modalContent}>
@@ -55,7 +59,7 @@ const Participants = ({ visible, onClose }: any) => {
                             data={members}
                             keyExtractor={(item) => item.id.toString()}
                             renderItem={({ item }) => (
-                                <TouchableOpacity style={styles.participantsNameList}>
+                                <TouchableOpacity style={styles.participantsNameList} onPress={() => handleSelectParticipant(item)}>
                                     <Text style={styles.participantName}>{item.name}</Text>
                                 </TouchableOpacity>
                             )}
@@ -74,7 +78,7 @@ const Participants = ({ visible, onClose }: any) => {
                             renderItem={({ item }) => {
                                 const isSelected = selectedList.includes(item.id);
                                 return (
-                                    <>
+                                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                                         <TouchableOpacity
                                             style={styles.row}
                                             onPress={() => toggleSelect(item)}
@@ -94,7 +98,7 @@ const Participants = ({ visible, onClose }: any) => {
                                             </Text>
                                         </TouchableOpacity>
                                         <TextInput style={{ borderBottomWidth: 1, borderBottomColor: '#000' }} placeholder='Remainder' />
-                                    </>
+                                    </View>
                                 );
                             }}
                             style={styles.list}
@@ -155,8 +159,6 @@ const styles = StyleSheet.create({
     multipleButton: {
         width: "100%",
         paddingVertical: 14,
-        borderTopWidth: 1,
-        borderTopColor: "#eee",
         marginTop: 10,
     },
 
@@ -169,6 +171,7 @@ const styles = StyleSheet.create({
 
     row: {
         flexDirection: "row",
+        justifyContent: 'space-between',
         alignItems: "center",
         paddingVertical: 14,
         paddingHorizontal: 12,

@@ -6,21 +6,24 @@ import Feedback from '../assets/icons/Feedback'
 import { selectAllGroups, selectActiveGroupId, setActiveGroup } from '../slices/GroupSlice'
 import { useSelector, useDispatch } from 'react-redux'
 import { useNavigation } from '@react-navigation/native'
-import { ToastAndroid } from 'react-native'
+import GroupChoice from '../Modals/GroupChoice'
+// import { ToastAndroid } from 'react-native'
 const CustomDrawerComponent = (props: any) => {
     const groups = useSelector(selectAllGroups);
     const activeGroupId = useSelector(selectActiveGroupId);
     const dispatch = useDispatch();
     const navigation = useNavigation();
+    const [groupChoiceModal, setGroupChoiceModal] = React.useState(false);
 
     const handleGroupPress = (group: any) => {
         dispatch(setActiveGroup(group.id));
         navigation.navigate('RootDrawer' as never);
         props.navigation.closeDrawer();
     };
+
     return (
         <View style={{ flex: 1, backgroundColor: "#fff" }}>
-            <View style={{ backgroundColor: "#2f60aa",paddingBottom:20 }}>
+            <View style={{ backgroundColor: "#2f60aa", paddingBottom: 20 }}>
                 {/* Drawer Header */}
                 <View style={styles.drawerHeader}>
                     <Text style={styles.drawerTitle}>Groups</Text>
@@ -44,10 +47,9 @@ const CustomDrawerComponent = (props: any) => {
                 </View>
             </View>
             {/* Add Group Button */}
-            <TouchableOpacity style={styles.addGroupBtn}>
+            <TouchableOpacity style={styles.addGroupBtn} onPress={() => { setGroupChoiceModal(true) }}>
                 <Text style={styles.plusIcon}>+</Text>
             </TouchableOpacity>
-
             {/* Bottom Links */}
             <View style={styles.bottomLinks}>
                 <TouchableOpacity style={styles.bottomLinkBox}>
@@ -59,7 +61,7 @@ const CustomDrawerComponent = (props: any) => {
                     <Text style={styles.linkText}>About Blop</Text>
                 </TouchableOpacity>
             </View>
-
+            <GroupChoice visible={groupChoiceModal} onClose={() => setGroupChoiceModal(false)} />
         </View >
     )
 }
