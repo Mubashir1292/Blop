@@ -6,14 +6,14 @@ import { useSelector } from 'react-redux';
 const SplashScreen = () => {
     const navigation = useNavigation<any>();
     const groups = useSelector((state: any) => state.groups?.Groups ?? []);
-    console.log("groups at splash screen", groups);
-    React.useEffect(() => {
-        if (groups.length > 0) {
-            navigation.replace("RootDrawer")
-        } else {
-            navigation.replace("CreateGroup")
-        }
-    }, [groups]);
+    // console.log("groups at splash screen", groups);
+    // React.useEffect(() => {
+    //     if (groups.length > 0) {
+    //         navigation.replace("RootDrawer")
+    //     } else {
+    //         navigation.replace("CreateGroup")
+    //     }
+    // }, [groups]);
 
     return (
         <View style={styles.container}>

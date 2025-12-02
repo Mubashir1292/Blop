@@ -39,6 +39,10 @@ const Dashboard = () => {
     navigation.setOptions({ headerShown: !fabOpen });
   }, [fabOpen]);
 
+  const handleNavigate = (screen: String) => {
+    navigation.navigate(screen as never);
+  }
+
 
   return (
     <>
@@ -48,7 +52,7 @@ const Dashboard = () => {
         <TouchableWithoutFeedback onPress={handleOverlayPress}>
           <View style={styles.overlay} pointerEvents='auto'>
             <Animated.View style={[styles.menuContainer, { opacity: slideFab }, { transform: [{ translateY }] }]}>
-              <TouchableOpacity style={styles.menuItem}>
+              <TouchableOpacity style={styles.menuItem} onPress={() => handleNavigate("AddExpense")}>
                 <View>
                   <Text style={styles.menuText}>New expense</Text>
                   <Text style={styles.menuDesc}>A purchase made for the group</Text>
@@ -58,7 +62,7 @@ const Dashboard = () => {
                 </View>
               </TouchableOpacity>
 
-              <TouchableOpacity style={styles.menuItem}>
+              <TouchableOpacity style={styles.menuItem} onPress={() => handleNavigate("NewPayment")}>
                 <View>
                   <Text style={styles.menuText}>New payment</Text>
                   <Text style={styles.menuDesc}>A payment within the group</Text>
@@ -68,7 +72,7 @@ const Dashboard = () => {
                 </View>
               </TouchableOpacity>
 
-              <TouchableOpacity style={styles.menuItem}>
+              <TouchableOpacity style={styles.menuItem} onPress={()=>handleNavigate("NewPerson")}>
                 <View>
                   <Text style={styles.menuText}>New person</Text>
                   <Text style={styles.menuDesc}>Somebody to split costs with</Text>

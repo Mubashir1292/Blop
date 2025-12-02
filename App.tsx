@@ -11,6 +11,9 @@ import JoinGroup from './src/screens/JoinGroup';
 import RootNavigator from './src/components/RootDrawer';
 import { Provider } from 'react-redux';
 import store from './src/store';
+import AddExpense from './src/screens/AddExpense';
+import NewPayment from './src/screens/NewPayment';
+import NewPerson from './src/screens/NewPerson';
 
 
 const App = () => {
@@ -81,6 +84,38 @@ const App = () => {
               headerTitle: '',
               headerRight: menuButton,
               headerStyle: { backgroundColor: '#2f60aaff' }
+            }}
+          />
+
+          <Stack.Screen
+            name="AddExpense"
+            component={AddExpense}
+            options={{
+              // headerTitle: '',
+              // headerRight: menuButton,
+              headerShadowVisible: false,
+              headerStyle: { backgroundColor: '#2f60aaff' },
+            }}
+          />
+          <Stack.Screen
+            name="NewPayment"
+            component={NewPayment}
+            options={{
+              // headerTitle: '',
+              // headerRight: menuButton,
+              headerShadowVisible: false,
+              headerStyle: { backgroundColor: '#2f60aaff' },
+            }}
+          />
+
+          <Stack.Screen
+            name="NewPerson"
+            component={NewPerson}
+            options={{
+              // headerTitle: '',
+              // headerRight: menuButton,
+              headerShadowVisible: false,
+              headerStyle: { backgroundColor: '#2f60aaff' },
             }}
           />
 

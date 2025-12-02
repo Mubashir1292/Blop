@@ -3,7 +3,7 @@ export interface group {
     id: String,
     title: String,
     currencyCode: String,
-    shareOnline:Boolean
+    shareOnline: Boolean
 }
 interface groupState {
     Groups: group[],
@@ -38,7 +38,7 @@ export const selectAllGroups = (state: any) => state.group?.Groups ?? [];
 export const selectActiveGroupId = (state: any) => state.group?.activeGroupId ?? null;
 export const selectActiveGroup = (state: any) => {
     const groups = state.group?.Groups ?? [];
-    console.log("active group id in redux slice ",selectActiveGroupId)
     const activeId = state.group?.activeGroupId;
+    console.log("active id in redux...", activeId);
     return groups.find((g: any) => g.id === activeId) ?? null;
 };

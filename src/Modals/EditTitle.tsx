@@ -1,11 +1,26 @@
 import { Animated, Dimensions, KeyboardAvoidingView, Modal, Platform, StyleSheet, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import React, { useEffect, useRef } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { editGroupTitle, selectActiveGroup } from '../slices/GroupSlice';
 
 const { height } = Dimensions.get("window");
 
 const EditTitle = ({ visible = false, onClose }: { visible: boolean, onClose: () => void }) => {
+    const dispatch = useDispatch();
+    const selectedGroup = useSelector(selectActiveGroup);
+    // console.log("selected group ", selectedGroup?.title);    
     const slideAnim = useRef(new Animated.Value(height)).current;
-    const [title, setTitle] = React.useState('');
+    React.useEffect(() => {
+        if (visible && selectedGroup?.title) {
+            setTitle(selectedGroup.title || "");
+        }
+    }, [visible, selectedGroup]);
+    const [title, setTitle] = React.useState(selectedGroup?.title || "1213123");
+    const handleTitleChangePressed = () => {
+        if (title.trim() === "") return;
+        dispatch(editGroupTitle({ groupId: selectedGroup.id, title: title.trim() }));
+        onClose();
+    }
 
     useEffect(() => {
         Animated.timing(slideAnim, {
@@ -51,7 +66,7 @@ const EditTitle = ({ visible = false, onClose }: { visible: boolean, onClose: ()
                             <Text style={styles.cancelText}>Cancel</Text>
                         </TouchableOpacity>
 
-                        <TouchableOpacity style={styles.okBtn} onPress={onClose}>
+                        <TouchableOpacity style={styles.okBtn} onPress={handleTitleChangePressed}>
                             <Text style={styles.okText}>OK</Text>
                         </TouchableOpacity>
                     </View>

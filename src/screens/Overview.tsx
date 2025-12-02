@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useLayoutEffect } from 'react'
 import InviteLink from '../Modals/InviteLink';
 import { useSelector } from 'react-redux';
@@ -44,7 +44,7 @@ const Overview = ({ navigation }: any) => {
         )
     }
     return (
-        <View>
+        <ScrollView style={{ flex: 1 ,backgroundColor: '#f5f5f5',paddingVertical:10}}>
             {activeGroup ? (
                 <>
                     {/* <Text style={styles.groupTitle}>{activeGroup.title}</Text> */}
@@ -64,7 +64,7 @@ const Overview = ({ navigation }: any) => {
                     <Text style={styles.noGroupText}>Select a group from the drawer to get started</Text>
                 </View>
             )}
-        </View>
+        </ScrollView>
     )
 }
 

@@ -16,7 +16,7 @@ const currencySlice = createSlice({
     initialState,
     reducers: {
         setCurrency: (state, action) => {
-            console.log("currency selected ", action.payload);
+            // console.log("currency selected ", action.payload);
             return { ...state.currency, ...action.payload };
         }
     }

@@ -9,8 +9,8 @@ const Expenses = () => {
                 <View style={styles.iconContainer}>
                     <Expense />
                 </View>
-                <Text style={{ fontWeight: 600,marginVertical:10 }}>No expenses</Text>
-                <Text style={{lineHeight:20}}>{`Add an expense by pressing the button 
+                <Text style={{ fontWeight: 600, marginVertical: 10 }}>No expenses</Text>
+                <Text style={{ lineHeight: 20 }}>{`Add an expense by pressing the button 
                                 below`}</Text>
             </View>
         </View>
