@@ -2,7 +2,7 @@ import { Animated, Dimensions, KeyboardAvoidingView, Modal, Platform, StyleSheet
 import React from 'react'
 const { height } = Dimensions.get("window");
 
-const ExpenseDesignModal = ({ visible = false, onClose, children }: any) => {
+const ExpenseDesignModal = ({ visible = false, onClose, children ,props}: any) => {
     const slideAnim = React.useRef(new Animated.Value(height)).current;
     React.useEffect(() => {
         Animated.timing(slideAnim, {
@@ -12,7 +12,7 @@ const ExpenseDesignModal = ({ visible = false, onClose, children }: any) => {
         }).start();
     }, [visible]);
     return (
-        <Modal visible={visible} transparent onRequestClose={onClose}>
+        <Modal visible={visible} transparent onRequestClose={onClose} {...props}>
             {/* Semi-transparent dark overlay */}
             <TouchableWithoutFeedback onPress={onClose}>
                 <View style={styles.overlay} />
@@ -50,12 +50,12 @@ const styles = StyleSheet.create({
         paddingTop: "60%", // Adjust height from top
     },
     container: {
-        width: "70%",
+        width:"89%",
         backgroundColor: "#fff",
         borderRadius: 16,
         paddingVertical: 25,
         paddingHorizontal: 20,
         elevation: 12,
-        alignItems: "center",
+        // alignItems: "center",
     },
 })

@@ -1,7 +1,6 @@
 export const countriesCurrencies = [
-    
-    
-    
+
+    { country: "", currency: 'Just Numbers', code: 'N/A', symbol: "?" },
     { country: "India", currency: "Indian Rupee", code: "INR", symbol: "₹" },
     { country: "Indonesia", currency: "Rupiah", code: "IDR", symbol: "Rp" },
     { country: "Iran", currency: "Iranian Rial", code: "IRR", symbol: "﷼" },

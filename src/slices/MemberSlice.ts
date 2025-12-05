@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-interface Member {
+export interface Member {
     id: Number,
     name: String,
     groupId: Number

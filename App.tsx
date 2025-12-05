@@ -15,6 +15,7 @@ import AddExpense from './src/screens/AddExpense';
 import NewPayment from './src/screens/NewPayment';
 import NewPerson from './src/screens/NewPerson';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import SampleScreen from './src/screens/SampleScreen';
 
 const App = () => {
   const Stack = createNativeStackNavigator();
@@ -30,12 +31,24 @@ const App = () => {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <Provider store={store}>
         <NavigationContainer>
-          <Stack.Navigator screenOptions={{ headerTintColor: '#fff' }}>
+          <Stack.Navigator initialRouteName='AddExpense' screenOptions={{ headerTintColor: '#fff' }}>
 
             <Stack.Screen
               name="SplashScreen"
               component={SplashScreen}
               options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="SampleScreen"
+              component={SampleScreen}
+              options={({ navigation }) => ({
+                headerTitle: '',
+                // headerRight: () => (
+                //   <TouchableOpacity onPress={() => navigation.navigate("RootDrawer")
+                //   } > <Text style={{ color: '#fff' }}>Create</Text></TouchableOpacity>
+                // ),
+                headerStyle: { backgroundColor: '#2f60aaff' }
+              })}
             />
 
             <Stack.Screen

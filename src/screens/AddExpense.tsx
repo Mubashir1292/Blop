@@ -3,18 +3,44 @@ import React from 'react'
 import { useNavigation } from '@react-navigation/native';
 import { selectedCurrency } from '../slices/CurrencySlice';
 import { useSelector } from 'react-redux';
-import Participants from '../Modals/Participants';
+// import Participants from '../Modals/Participants';
 import { selectMembersByGroupId } from '../slices/MemberSlice';
 import { selectActiveGroupId } from '../slices/GroupSlice';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import dayjs from 'dayjs';
+import ParticipantsModal from '../Modals/ParticipantsModal';
+import ParticipantsModalV2 from '../Modals/ParticipantsModalV2';
+import ForParticipantsModal from '../Modals/ForParticipantsModal';
 const AddExpense = () => {
     const navigation = useNavigation();
     const [title, setTitle] = React.useState("");
     const [amount, setAmount] = React.useState(0);
     const [participantModal, setParticipantModal] = React.useState(false);
+    const [forParticipantModal, setForParticipantModal] = React.useState(false);
     const activeGroupId = useSelector(selectActiveGroupId);
-    const members = useSelector(selectMembersByGroupId(activeGroupId));
+    // const members = useSelector(selectMembersByGroupId(activeGroupId));
+    const members = [
+        {
+            id: '1',
+            name: 'Mubashir',
+            groupId: 1
+        },
+        {
+            id: '2',
+            name: 'Ali',
+            groupId: 1
+        },
+        {
+            id: '3',
+            name: 'Nomi',
+            groupId: 1
+        },
+        {
+            id: '4',
+            name: 'John',
+            groupId: 1
+        },
+    ]
     const currency = useSelector(selectedCurrency);
     const [date, setDate] = React.useState(new Date());
     const [showDatePicker, setShowDatePicker] = React.useState(false);
@@ -52,8 +78,8 @@ const AddExpense = () => {
         setParticipantModal(false);
     }
     const handleSelectedParticipants = (selectedParticipants: any) => {
-        setParticipants(selectedParticipants);
-        // console.log('selected participants in Add Expense ', selectedParticipants);
+        // setParticipants(selectedParticipants);
+        console.log('selected participants in Add Expense ', selectedParticipants);
     }
     // displaying the names of participants 
 
@@ -131,7 +157,10 @@ const AddExpense = () => {
                     </View>
                 ) : null
             }
-            <Participants visible={participantModal} onClose={handleCloseParticipantModal} onSelect={handleSelectedParticipants} />
+            <ParticipantsModalV2
+                visible={participantModal} members={members} onClose={handleCloseParticipantModal} onSelect={handleSelectedParticipants}
+            />
+            <ForParticipantsModal visible={forParticipantModal} members={members} onClose={() => setForParticipantModal(prev => !prev)} onSelect={() => { }} />
         </View>
     )
 }
