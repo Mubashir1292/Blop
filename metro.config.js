@@ -7,8 +7,9 @@ const config = {
     babelTransformerPath: require.resolve('react-native-svg-transformer'), // This will handle SVG files
   },
   resolver: {
-    // Add SVG as an accepted asset extension
-    assetExts: [...getDefaultConfig().resolver.assetExts, 'svg'],
+    // Remove SVG from asset extensions and add to source extensions
+    assetExts: getDefaultConfig(__dirname).resolver.assetExts.filter(ext => ext !== 'svg'),
+    sourceExts: [...getDefaultConfig(__dirname).resolver.sourceExts, 'svg'],
   },
 };
 

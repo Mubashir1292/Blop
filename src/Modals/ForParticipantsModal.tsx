@@ -1,10 +1,15 @@
 import { Animated, Dimensions, KeyboardAvoidingView, Modal, Platform, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
 import React from 'react'
+import { useSelector } from 'react-redux';
+import { selectIsDarkMode } from '../slices/ThemeSlice';
+import { getTheme } from '../constants/theme';
 
 const { height } = Dimensions.get("window");
 
 const ForParticipantsModal = ({ visible, onClose, onSelect, members }: any) => {
     const slideAnim = React.useRef(new Animated.Value(height)).current;
+    const isDarkMode = useSelector(selectIsDarkMode);
+    const theme = getTheme(isDarkMode);
     React.useEffect(() => {
         Animated.timing(slideAnim, {
             toValue: visible ? 0 : height,
@@ -23,10 +28,10 @@ const ForParticipantsModal = ({ visible, onClose, onSelect, members }: any) => {
                 behavior={Platform.OS === "ios" ? "padding" : "height"}
             >
                 <Animated.View
-                    style={[styles.container, { transform: [{ translateY: slideAnim }] }]}
+                    style={[styles.container, { transform: [{ translateY: slideAnim }], backgroundColor: theme.surface }]}
                 >
                     <View>
-                        <Text>Person Selecting..</Text>
+                        <Text style={{ color: theme.text }}>Person Selecting..</Text>
                     </View>
 
                 </Animated.View>

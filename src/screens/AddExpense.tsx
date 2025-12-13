@@ -11,6 +11,8 @@ import dayjs from 'dayjs';
 import ParticipantsModal from '../Modals/ParticipantsModal';
 import ParticipantsModalV2 from '../Modals/ParticipantsModalV2';
 import ForParticipantsModal from '../Modals/ForParticipantsModal';
+import { selectIsDarkMode } from '../slices/ThemeSlice';
+import { getTheme } from '../constants/theme';
 const AddExpense = () => {
     const navigation = useNavigation();
     const [title, setTitle] = React.useState("");
@@ -47,16 +49,21 @@ const AddExpense = () => {
     // console.log("selected currency in AddExpense:", currency.code);
     const [moreClicked, setMoreClicked] = React.useState(false);
     const [participants, setParticipants] = React.useState([]);
+    const isDarkMode = useSelector(selectIsDarkMode);
+    const theme = getTheme(isDarkMode);
+
     React.useLayoutEffect(() => {
         navigation.setOptions({
             headerTitle: "",
             headerRight: () => (
                 <TouchableOpacity>
-                    <Text style={{ color: '#fff', marginRight: 4 }}>Save</Text>
+                    <Text style={{ color: theme.text, marginRight: 4 }}>Save</Text>
                 </TouchableOpacity>
-            )
+            ),
+            headerStyle: { backgroundColor: theme.surface }, // Ensure header follows theme
+            headerTintColor: theme.text
         })
-    }, []);
+    }, [navigation, theme]);
     const handleSelectDate = (_event: any, selectedDate: any) => {
         setShowDatePicker(false);
 
@@ -84,36 +91,41 @@ const AddExpense = () => {
     // displaying the names of participants 
 
     return (
-        <View style={styles.container}>
-            <View style={styles.miniHeader}>
+        <View style={[styles.container, { backgroundColor: theme.background }]}>
+            <View style={[styles.miniHeader, { backgroundColor: theme.surface, borderBottomColor: theme.border, borderBottomWidth: 1 }]}>
                 <TextInput
                     value={title}
                     onChangeText={(text) => setTitle(text as never)}
                     placeholder='Title'
-                    placeholderTextColor="#e3e3e3"
-                    style={styles.titleInput}
+                    placeholderTextColor={theme.textSecondary}
+                    style={[styles.titleInput, { color: theme.text }]}
                 />
             </View>
             <View style={styles.AmountAndCurrencySection}>
-                <View style={styles.AmountSection}>
-                    <Text style={styles.miniTitle}>Amount</Text>
-                    <TextInput keyboardType='numeric' style={{ marginRight: 10 }} value={amount.toString()} onChangeText={(text) => setAmount(text as never)} />
+                <View style={[styles.AmountSection, { backgroundColor: theme.surface, borderBottomColor: theme.border }]}>
+                    <Text style={[styles.miniTitle, { color: theme.text }]}>Amount</Text>
+                    <TextInput
+                        keyboardType='numeric'
+                        style={{ marginRight: 10, color: theme.text }}
+                        value={amount.toString()}
+                        onChangeText={(text) => setAmount(text as never)}
+                    />
                 </View>
                 {
                     moreClicked ? (
-                        <View style={styles.AmountSection}>
-                            <Text style={styles.miniTitle}>Currency</Text>
+                        <View style={[styles.AmountSection, { backgroundColor: theme.surface, borderBottomColor: theme.border }]}>
+                            <Text style={[styles.miniTitle, { color: theme.text }]}>Currency</Text>
                             <TouchableOpacity onPress={() => handleNavigate("CountriesCurrencies")}>
-                                <Text style={{ marginRight: 10, fontWeight: 500 }}>{currency.symbol ?? "$"} {currency?.code ?? "USD"}</Text>
+                                <Text style={{ marginRight: 10, fontWeight: '500', color: theme.text }}>{currency.symbol ?? "$"} {currency?.code ?? "USD"}</Text>
                             </TouchableOpacity>
                         </View>
                     ) : null
                 }
             </View>
-            <View style={styles.bothSections}>
-                <TouchableOpacity style={styles.bySection} onPress={() => { setParticipantModal(true) }}>
-                    <Text style={styles.sectionTitle}>By</Text>
-                    <Text style={styles.sectionTitle}>
+            <View style={[styles.bothSections, { backgroundColor: theme.surface }]}>
+                <TouchableOpacity style={[styles.bySection, { borderBottomColor: theme.border }]} onPress={() => { setParticipantModal(true) }}>
+                    <Text style={[styles.sectionTitle, { color: theme.text }]}>By</Text>
+                    <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>
                         {participants.length === 0
                             ? members?.[0]?.name || "Select"
                             : participants.length === 1
@@ -122,20 +134,20 @@ const AddExpense = () => {
                         }
                     </Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={styles.bySection}>
-                    <Text style={styles.sectionTitle}>For</Text>
-                    <Text style={styles.sectionTitle}>2 persons</Text>
+                <TouchableOpacity style={[styles.bySection, { borderBottomColor: theme.border }]}>
+                    <Text style={[styles.sectionTitle, { color: theme.text }]}>For</Text>
+                    <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>2 persons</Text>
                 </TouchableOpacity>
             </View>
             {moreClicked ? (
                 <>
-                    <View style={styles.dateSection}>
+                    <View style={[styles.dateSection, { backgroundColor: theme.surface }]}>
                         <TouchableOpacity
                             style={styles.dateSectionButton}
                             onPress={() => setShowDatePicker(true)}
                         >
-                            <Text>Date</Text>
-                            <Text>{dayjs(date).format("DD/MM/YYYY")}</Text>
+                            <Text style={{ color: theme.text }}>Date</Text>
+                            <Text style={{ color: theme.textSecondary }}>{dayjs(date).format("DD/MM/YYYY")}</Text>
                         </TouchableOpacity>
                     </View>
                     {showDatePicker && (
@@ -151,8 +163,8 @@ const AddExpense = () => {
             {
                 !moreClicked ? (
                     <View style={styles.buttonSection}>
-                        <TouchableOpacity onPress={handleToggleMoreClick} style={styles.button}>
-                            <Text style={{ color: '#2f60aa', fontWeight: 600, fontSize: 16 }}>More</Text>
+                        <TouchableOpacity onPress={handleToggleMoreClick} style={[styles.button, { backgroundColor: theme.surface, shadowColor: theme.cardShadow }]}>
+                            <Text style={{ color: theme.primary, fontWeight: '600', fontSize: 16 }}>More</Text>
                         </TouchableOpacity>
                     </View>
                 ) : null

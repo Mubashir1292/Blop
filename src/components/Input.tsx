@@ -1,10 +1,15 @@
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React from 'react'
+import { useSelector } from 'react-redux';
+import { selectIsDarkMode } from '../slices/ThemeSlice';
+import { getTheme } from '../constants/theme';
 
 const Input = () => {
     const [value, setValue] = React.useState("");
     const slots = Array(9).fill(null);
     const inputRef = React.useRef<TextInput>(null);
+    const isDarkMode = useSelector(selectIsDarkMode);
+    const theme = getTheme(isDarkMode);
     return (
         <TouchableOpacity onPress={() => inputRef.current?.focus()} activeOpacity={1} style={styles.wrapper} >
             <TextInput
@@ -19,15 +24,15 @@ const Input = () => {
                 caretHidden={true}
             />
 
-            <View style={styles.slotRow}>
+            <View style={[styles.slotRow, { backgroundColor: theme.inputBackground, borderColor: theme.primary }]}>
                 {slots.map((_, index) => {
                     const char = value[index];
                     return (
                         <View key={index} style={[styles.slotBox]}>
                             {char ? (
-                                <Text style={styles.char}>{char}</Text>
+                                <Text style={[styles.char, { color: theme.primary }]}>{char}</Text>
                             ) : (
-                                <View style={styles.dot} />
+                                <View style={[styles.dot, { backgroundColor: theme.primary }]} />
                             )}
                         </View>
                     );

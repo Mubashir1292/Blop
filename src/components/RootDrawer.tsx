@@ -1,5 +1,5 @@
 import { createDrawerNavigator } from "@react-navigation/drawer";
-import Dashboard from "../screens/Dashboard";
+// import Dashboard from "../screens/Dashboard";
 import { Text, TouchableOpacity, View, StyleSheet, Animated, TouchableWithoutFeedback } from "react-native";
 import React from "react";
 import MyIcon from "../assets/icons/ellipsis-vertical";
@@ -59,24 +59,11 @@ export default function RootNavigator() {
           headerTintColor: '#fff',
         }}
       >
-
         <Drawer.Screen
-          name="Dashboard"
-          component={Dashboard}
-          options={({ navigation }) => ({
-            headerTitle: activeGroup?.title,
-            headerTitleAlign: "center",
-
-            headerLeft: () => (
-              <TouchableOpacity onPress={() => navigation.openDrawer()}>
-                <Text style={{ color: "#fff", fontSize: 35, marginLeft: 12 }}>≡</Text>
-              </TouchableOpacity>
-            ),
-            headerShadowVisible: false,
-            headerRight: menuButton,
-          })}
+          name="Main"
+          component={() => <View style={{ flex: 1, backgroundColor: 'transparent' }} />}
+          options={{ headerShown: false }}
         />
-
       </Drawer.Navigator>
 
       {/* THE MENU OVERLAY */}
@@ -99,7 +86,7 @@ export default function RootNavigator() {
                 <Text style={styles.menuText}>Change name</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.menuItem} onPress={() => {
-                toggleMenu(() => navigation.navigate("CountriesCurrencies"))
+                toggleMenu(() => navigation.navigate("CountriesCurrencies" as never))
               }}>
                 <Text style={styles.menuText}>Change currency</Text>
               </TouchableOpacity>

@@ -5,6 +5,8 @@ import { checkContactsPermissionStatus, fetchContactsList } from '../services/Co
 import useDebounce from '../hooks/UseDebounce';
 import { useDispatch, useSelector } from 'react-redux';
 import { addMember } from '../slices/MemberSlice';
+import { selectIsDarkMode } from '../slices/ThemeSlice';
+import { getTheme } from '../constants/theme';
 import { v4 as uuidv4 } from 'uuid';
 import getContacts from '../services/ContactsPermission';
 const AddPerson = ({ navigation, route }: any) => {
@@ -18,6 +20,9 @@ const AddPerson = ({ navigation, route }: any) => {
     const [lowerCaseItems, setLowerCaseItems] = React.useState<string[]>([]);
     const dispatch = useDispatch();
     const members = useSelector((state: any) => state.Member?.Members ?? []);
+
+    const isDarkMode = useSelector(selectIsDarkMode);
+    const theme = getTheme(isDarkMode);
     const onNextPressed = React.useCallback(() => {
         navigation.navigate("RootDrawer")
     }, []);
@@ -26,13 +31,15 @@ const AddPerson = ({ navigation, route }: any) => {
         navigation.setOptions({
             headerRight: () => (
                 <TouchableOpacity onPress={onNextPressed}>
-                    <Text style={{ color: '#fff', marginRight: 15 }}>
+                    <Text style={{ color: theme.text, marginRight: 15 }}>
                         Next
                     </Text>
                 </TouchableOpacity>
-            )
+            ),
+            headerStyle: { backgroundColor: theme.surface },
+            headerTintColor: theme.text
         })
-    }, [navigation, onNextPressed]);
+    }, [navigation, onNextPressed, theme]);
     const handleAddPerson = (newName: string) => {
         if (!newName) return;
         const normalized = String(newName).trim();
@@ -111,7 +118,7 @@ const AddPerson = ({ navigation, route }: any) => {
                 // First check if permission is already granted (silent check, no dialog)
                 const hasPermission = await checkContactsPermissionStatus();
                 console.log("Permission status on mount:", hasPermission);
-                
+
                 if (hasPermission) {
                     // Permission already granted, fetch contacts silently
                     const contactsList = await fetchContactsList();
@@ -131,21 +138,29 @@ const AddPerson = ({ navigation, route }: any) => {
         checkPermissionAndLoadIfGranted();
     }, []);
     return (
-        <ScrollView style={styles.container} keyboardShouldPersistTaps="handled">
+        <ScrollView style={[styles.container, { backgroundColor: theme.background }]} keyboardShouldPersistTaps="handled">
             <View style={styles.inputView}>
-                <TextInput ref={InputRef} placeholder='New Person' value={name} onChangeText={(text) => handleNameChange(text)} autoFocus placeholderTextColor="#e3e3e3" style={styles.nameInput} />
+                <TextInput
+                    ref={InputRef}
+                    placeholder='New Person'
+                    value={name}
+                    onChangeText={(text) => handleNameChange(text)}
+                    autoFocus
+                    placeholderTextColor={theme.textSecondary}
+                    style={[styles.nameInput, { backgroundColor: theme.inputBackground, color: theme.text, borderColor: theme.inputBorder }]}
+                />
                 {
                     name ?
-                        <View style={{ width: 330, height: 'auto', marginTop: 5, padding: 10, backgroundColor: "#fff" }}>
+                        <View style={{ width: 330, height: 'auto', marginTop: 5, padding: 10, backgroundColor: theme.surface }}>
                             {
                                 nameAndContacts.map((item, index) => (
                                     <TouchableOpacity key={`${item.toString()}-${index}`} style={{ height: 40 }} onPress={() => handleAddPerson(item)}>
-                                        <Text style={{ textTransform: 'capitalize' }}>{item}</Text>
+                                        <Text style={{ textTransform: 'capitalize', color: theme.text }}>{item}</Text>
                                     </TouchableOpacity>
                                 ))
                             }
-                            {!isContactPermission && <TouchableOpacity style={{ paddingVertical: 20, borderTopWidth: 1, borderTopColor: '#868585ff' }} onPress={() => isAccessGranted()}>
-                                <Text style={{ color: '#2f60aaff', fontWeight: 600 }}>SUGGEST FROM CONTACTS</Text>
+                            {!isContactPermission && <TouchableOpacity style={{ paddingVertical: 20, borderTopWidth: 1, borderTopColor: theme.border }} onPress={() => isAccessGranted()}>
+                                <Text style={{ color: theme.primary, fontWeight: '600' }}>SUGGEST FROM CONTACTS</Text>
                             </TouchableOpacity>}
                         </View>
                         : null}
@@ -162,20 +177,20 @@ const AddPerson = ({ navigation, route }: any) => {
                                 style={{
                                     width: 330,
                                     borderBottomWidth: 1,
-                                    borderBottomColor: '#2f60aaff',
-                                    backgroundColor: '#fff',
+                                    borderBottomColor: theme.border,
+                                    backgroundColor: theme.surface,
                                     marginTop: 4,
                                     padding: 10,
                                     height: 40
                                 }}
                             >
-                                <Text style={{ textTransform: 'capitalize' }}>{member.name}</Text>
+                                <Text style={{ textTransform: 'capitalize', color: theme.text }}>{member.name}</Text>
                             </View>
                         ));
                     }
                     return (
                         <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-                            <Text style={{ color: '#fff', marginTop: 20 }}>
+                            <Text style={{ color: theme.textSecondary, marginTop: 20 }}>
                                 Add All participating persons
                             </Text>
                         </View>

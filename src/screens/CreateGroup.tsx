@@ -5,6 +5,8 @@ import { useNavigation } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectedCurrency } from '../slices/CurrencySlice';
 import { addGroup, setActiveGroup } from '../slices/GroupSlice';
+import { selectIsDarkMode } from '../slices/ThemeSlice';
+import { getTheme } from '../constants/theme';
 import { v4 as uuidv4 } from 'uuid';
 
 const CreateGroup = () => {
@@ -17,6 +19,8 @@ const CreateGroup = () => {
     setIsEnabled((prev) => !prev);
   }
   const currencySelected = useSelector(selectedCurrency);
+  const isDarkMode = useSelector(selectIsDarkMode);
+  const theme = getTheme(isDarkMode);
 
   const onNextPress = React.useCallback(() => {
     const newGroup = {
@@ -38,32 +42,46 @@ const CreateGroup = () => {
     navigation.setOptions({
       headerRight: () => (
         <TouchableOpacity onPress={onNextPress}>
-          <Text style={{ color: '#fff', marginRight: 15 }}>
+          <Text style={{ color: theme.text, marginRight: 15 }}>
             Next
           </Text>
         </TouchableOpacity>
-      )
+      ),
+      headerStyle: { backgroundColor: theme.surface }, // Ensure header uses theme
+      headerTintColor: theme.text
     })
-  }, [navigation, onNextPress]);
+  }, [navigation, onNextPress, theme]);
 
   const handleSelectCurrency = () => {
     navigation.navigate("CountriesCurrencies");
   };
   return (
-    <View style={styles.container} >
+    <View style={[styles.container, { backgroundColor: theme.background }]} >
       <View style={styles.inputView}>
-        <TextInput value={groupTitle} onChangeText={(text) => setGroupTitle(text)} placeholder='Name' autoFocus placeholderTextColor="#e3e3e3" style={styles.nameInput} />
+        <TextInput
+          value={groupTitle}
+          onChangeText={(text) => setGroupTitle(text)}
+          placeholder='Name'
+          autoFocus
+          placeholderTextColor={theme.textSecondary}
+          style={[styles.nameInput, { backgroundColor: theme.inputBackground, color: theme.text, borderColor: theme.inputBorder }]}
+        />
       </View>
       <View style={styles.smallContainer}>
-        <View style={styles.shareTextView}>
-          <Text style={styles.shareText}>Share online</Text>
-          <Switch onValueChange={toggleSwitch} value={isEnabled} />
+        <View style={[styles.shareTextView, { borderColor: theme.border }]}>
+          <Text style={[styles.shareText, { color: theme.text }]}>Share online</Text>
+          <Switch
+            onValueChange={toggleSwitch}
+            value={isEnabled}
+            trackColor={{ false: theme.inputBorder, true: theme.primary }}
+            thumbColor={isEnabled ? theme.surface : '#f4f3f4'}
+          />
         </View>
       </View>
       <View style={styles.currencyContainer}>
         <TouchableOpacity style={styles.currencyButton} onPress={handleSelectCurrency}>
-          <Text style={styles.whiteText}>{currencySelected.currency}</Text>
-          <Text style={styles.whiteText}>{currencySelected.code}</Text>
+          <Text style={[styles.whiteText, { color: theme.text }]}>{currencySelected.currency}</Text>
+          <Text style={[styles.whiteText, { color: theme.text }]}>{currencySelected.code}</Text>
         </TouchableOpacity>
       </View>
     </View>

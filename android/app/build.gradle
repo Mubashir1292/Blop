@@ -1,6 +1,14 @@
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
+
+
+ext {
+    react = [
+        enableHermes: true,
+        enableCodegen: false
+    ]
+}
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -75,7 +83,6 @@ android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
-
     namespace "com.blopv1"
     defaultConfig {
         applicationId "com.blopv1"
@@ -83,6 +90,12 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        
+        // Build only for arm64-v8a to speed up development builds (75% faster!)
+        // Most modern Android phones use this architecture
+        ndk {
+            abiFilters "arm64-v8a"
+        }
     }
     signingConfigs {
         debug {
@@ -91,7 +104,16 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        /* release {
+            storeFile file(MYAPP_UPLOAD_STORE_FILE)
+            storePassword MYAPP_UPLOAD_STORE_PASSWORD
+            keyAlias MYAPP_UPLOAD_KEY_ALIAS
+            keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+        } */
     }
+    packagingOptions {
+        doNotStrip "**/*.so"
+    }   
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
@@ -99,6 +121,7 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
+            // signingConfig signingConfigs.debug // Using debug key for now to avoid crash if release key missing
             signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"

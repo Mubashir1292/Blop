@@ -2,6 +2,9 @@ import { Animated, Dimensions, StyleSheet, Text, TextInput, TouchableOpacity, Vi
 import React from 'react'
 import ExpenseDesignModal from './ExpenseDesignModal'
 import BouncyCheckbox from 'react-native-bouncy-checkbox';
+import { useSelector } from 'react-redux';
+import { selectIsDarkMode } from '../slices/ThemeSlice';
+import { getTheme } from '../constants/theme';
 
 const { height } = Dimensions.get("window");
 
@@ -11,6 +14,8 @@ const ParticipantsModalV2 = ({ visible, onClose, members, onSelect }: any) => {
     const [checkedParticipants, setCheckParticipants] = React.useState<string[]>([]);
     const [disabledParticipantId, setDisabledParticipantId] = React.useState<string | null>(null);
     const [amounts, setAmounts] = React.useState<{ [key: string]: string }>({});
+    const isDarkMode = useSelector(selectIsDarkMode);
+    const theme = getTheme(isDarkMode);
 
     React.useEffect(() => {
         Animated.timing(slideAnim, {
@@ -81,14 +86,14 @@ const ParticipantsModalV2 = ({ visible, onClose, members, onSelect }: any) => {
                     <View style={{ flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center' }}>
                         {members && members.map((item: any, index: number) => (
                             <TouchableOpacity key={`${item.name}-${index}`} onPress={() => onSelect(item)} style={{ marginVertical: 5 }} >
-                                <Text style={{ fontSize: 15, fontWeight: '500' }}>{item.name}</Text>
+                                <Text style={{ fontSize: 15, fontWeight: '500', color: theme.text }}>{item.name}</Text>
                             </TouchableOpacity>
                         ))}
                         <TouchableOpacity
                             onPress={() => setIsMultipleParticipants(prev => !prev)}
-                            style={{ backgroundColor: '#2f60aa', padding: 10, borderRadius: 10, width: 100 }}
+                            style={{ backgroundColor: theme.primary, padding: 10, borderRadius: 10, width: 100 }}
                         >
-                            <Text style={{ color: '#fff', textAlign: 'center', fontWeight: '500' }}>Multiple</Text>
+                            <Text style={{ color: theme.surface, textAlign: 'center', fontWeight: '500' }}>Multiple</Text>
                         </TouchableOpacity>
                     </View>
                 ) : (
@@ -108,7 +113,7 @@ const ParticipantsModalV2 = ({ visible, onClose, members, onSelect }: any) => {
                                         alignItems: 'center',
                                         marginVertical: 1,
                                         borderBottomWidth: 1,
-                                        borderBottomColor: '#e3e3e3'
+                                        borderBottomColor: theme.border
                                     }}
                                 >
                                     <TouchableOpacity
@@ -125,8 +130,9 @@ const ParticipantsModalV2 = ({ visible, onClose, members, onSelect }: any) => {
                                             size={18}
                                             disableBuiltInState={true}
                                             onPress={() => handleToggleCheckParticipant(member.id)}
+                                            fillColor={theme.primary}
                                         />
-                                        <Text style={{ marginLeft: 8 }}>
+                                        <Text style={{ marginLeft: 8, color: theme.text }}>
                                             {member.name}
                                         </Text>
                                     </TouchableOpacity>
@@ -143,12 +149,12 @@ const ParticipantsModalV2 = ({ visible, onClose, members, onSelect }: any) => {
                                                         : "0.00"
                                                 }
                                                 placeholderTextColor={
-                                                    isWriterDisabled ? "#b0b0b0" : "#7a7070ff"
+                                                    isWriterDisabled ? theme.textSecondary : theme.textSecondary
                                                 }
                                                 style={{
                                                     borderBottomWidth: 1,
-                                                    color: isWriterDisabled ? "#b0b0b0" : "#000",
-                                                    borderBottomColor: isWriterDisabled ? '#b0b0b0' : '#000',
+                                                    color: isWriterDisabled ? theme.textSecondary : theme.text,
+                                                    borderBottomColor: isWriterDisabled ? theme.textSecondary : theme.text,
                                                     width: 100,
                                                     fontSize: 10
                                                 }}
@@ -161,9 +167,9 @@ const ParticipantsModalV2 = ({ visible, onClose, members, onSelect }: any) => {
                                 </View>
                             );
                         })}
-                        <View style={{justifyContent:'center',alignItems:'center',marginTop:10}}>
-                            <TouchableOpacity onPress={handleDone} style={{ backgroundColor: '#2f60aaff', padding: 10, borderRadius: 10 }}>
-                                <Text style={{ color: '#fff', fontWeight: 600 }}>Done</Text>
+                        <View style={{ justifyContent: 'center', alignItems: 'center', marginTop: 10 }}>
+                            <TouchableOpacity onPress={handleDone} style={{ backgroundColor: theme.primary, padding: 10, borderRadius: 10 }}>
+                                <Text style={{ color: theme.surface, fontWeight: '600' }}>Done</Text>
                             </TouchableOpacity>
                         </View>
                     </View>

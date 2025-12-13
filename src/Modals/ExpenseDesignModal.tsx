@@ -1,9 +1,14 @@
 import { Animated, Dimensions, KeyboardAvoidingView, Modal, Platform, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
 import React from 'react'
+import { useSelector } from 'react-redux';
+import { selectIsDarkMode } from '../slices/ThemeSlice';
+import { getTheme } from '../constants/theme';
 const { height } = Dimensions.get("window");
 
-const ExpenseDesignModal = ({ visible = false, onClose, children ,props}: any) => {
+const ExpenseDesignModal = ({ visible = false, onClose, children, props }: any) => {
     const slideAnim = React.useRef(new Animated.Value(height)).current;
+    const isDarkMode = useSelector(selectIsDarkMode);
+    const theme = getTheme(isDarkMode);
     React.useEffect(() => {
         Animated.timing(slideAnim, {
             toValue: visible ? 0 : height,
@@ -23,7 +28,7 @@ const ExpenseDesignModal = ({ visible = false, onClose, children ,props}: any) =
                 behavior={Platform.OS === "ios" ? "padding" : "height"}
             >
                 <Animated.View
-                    style={[styles.container, { transform: [{ translateY: slideAnim }] }]}
+                    style={[styles.container, { transform: [{ translateY: slideAnim }], backgroundColor: theme.surface }]}
                 >
                     {children}
                 </Animated.View>
@@ -50,7 +55,7 @@ const styles = StyleSheet.create({
         paddingTop: "60%", // Adjust height from top
     },
     container: {
-        width:"89%",
+        width: "89%",
         backgroundColor: "#fff",
         borderRadius: 16,
         paddingVertical: 25,
