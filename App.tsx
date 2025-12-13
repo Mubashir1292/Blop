@@ -82,11 +82,16 @@ const AppContent = () => {
         ]);
         console.log('Data loaded successfully');
 
-        // Initialize sync service
-        console.log('Initializing sync service...');
-        const { initializeSync } = require('./src/services/syncService');
-        await initializeSync();
-        console.log('Sync service initialized');
+        // Initialize sync service (non-critical, can fail)
+        try {
+          console.log('Initializing sync service...');
+          const { initializeSync } = require('./src/services/syncService');
+          await initializeSync();
+          console.log('Sync service initialized');
+        } catch (syncError) {
+          console.warn('Sync service initialization failed (non-critical):', syncError);
+          // Continue without sync - app can work offline
+        }
 
         setDbInitialized(true);
       } catch (error) {

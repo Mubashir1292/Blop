@@ -1,6 +1,9 @@
 /**
  * @format
  */
+// Polyfill for Node.js modules
+import './polyfills';
+
 import 'react-native-gesture-handler';
 
 // if (__DEV__) {

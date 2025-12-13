@@ -10,6 +10,10 @@ const config = {
     // Remove SVG from asset extensions and add to source extensions
     assetExts: getDefaultConfig(__dirname).resolver.assetExts.filter(ext => ext !== 'svg'),
     sourceExts: [...getDefaultConfig(__dirname).resolver.sourceExts, 'svg'],
+    // Polyfill for Node.js modules
+    extraNodeModules: {
+      events: require.resolve('events'),
+    },
   },
 };
 

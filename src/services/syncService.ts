@@ -1,6 +1,6 @@
 import NetInfo from '@react-native-community/netinfo';
 import { Alert } from 'react-native';
-import { supabase } from '../config/supabase';
+// import { supabase } from '../config/supabase';
 import { getOrCreateUserId, getDeviceId, updateLastSyncTime, getLastSyncTime } from './deviceIdentifier';
 import {
     getPendingSyncItems,
@@ -39,44 +39,8 @@ let syncListeners: Array<(status: SyncStatus) => void> = [];
 export const initializeSync = async (): Promise<void> => {
     try {
         console.log('🔄 Initializing sync service...');
-
-        // Ensure user is authenticated
-        const userId = await getOrCreateUserId();
-        if (!userId) {
-            console.warn('⚠️ No user ID available, sync disabled');
-            return;
-        }
-
-        // Check initial network status
-        const netInfo = await NetInfo.fetch();
-        isOnline = netInfo.isConnected ?? false;
-        console.log(`📡 Network status: ${isOnline ? 'Online' : 'Offline'}`);
-
-        // Set up network listener
-        const unsubscribe = NetInfo.addEventListener(state => {
-            const wasOnline = isOnline;
-            isOnline = state.isConnected ?? false;
-
-            console.log(`📡 Network changed: ${isOnline ? 'Online' : 'Offline'}`);
-
-            // If we just came online, trigger sync
-            if (!wasOnline && isOnline) {
-                console.log('✅ Connection restored, triggering sync...');
-                setTimeout(() => {
-                    performSync().catch(error => {
-                        console.error('Auto-sync failed:', error);
-                    });
-                }, 1000); // Small delay to ensure connection is stable
-            }
-        });
-
-        // Attempt initial sync if online
-        if (isOnline) {
-            console.log('🌐 Online, attempting initial sync...');
-            await performSync();
-        } else {
-            console.log('📴 Offline, sync will occur when connection is restored');
-        }
+        console.warn('⚠️ Sync service disabled - using local database only');
+        return;
 
         console.log('✅ Sync service initialized');
     } catch (error) {

@@ -3,6 +3,7 @@ import currencyReducer from '../slices/CurrencySlice'
 import groupReducer from '../slices/GroupSlice';
 import MemberReducer from '../slices/MemberSlice';
 import ExpenseReducer from '../slices/ExpenseSlice';
+import PaymentReducer from '../slices/PaymentSlice';
 import themeReducer from '../slices/ThemeSlice';
 
 const store = configureStore({
@@ -11,6 +12,7 @@ const store = configureStore({
         group: groupReducer,
         Member: MemberReducer,
         Expense: ExpenseReducer,
+        payment: PaymentReducer,
         theme: themeReducer,
     }
 });
